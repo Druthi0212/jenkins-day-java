@@ -9,6 +9,6 @@ public class AppTest {
     public void testAddition() {
         App app = new App();
 
-        assertEquals(30, App.add(100, 20));
+        assertEquals(30, App.add(10, 20));
     }
 }
