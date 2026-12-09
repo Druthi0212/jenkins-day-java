@@ -5,7 +5,7 @@ pipeline {
         APP_NAME = 'jenkins-day3-java'
         DEPLOY_HOST = '172.31.87.129'
         DEPLOY_USER = 'ubuntu'
-        JAR_FILE = 'jenkins-day3-java-1.0-SNAPSHOT.jar'
+        JAR_FILE = 'jenkins-day-java-1.0.jar'
     }
 
     stages {
@@ -46,11 +46,14 @@ pipeline {
 
                         ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
+                        ssh $DEPLOY_USER@$DEPLOY_HOST \
+                        "mkdir -p ~/day5-app"
+
                         scp target/$JAR_FILE \
                         $DEPLOY_USER@$DEPLOY_HOST:~/day5-app/app.jar
 
                         ssh $DEPLOY_USER@$DEPLOY_HOST \
-                        'java -jar ~/day5-app/app.jar'
+                        "nohup java -jar ~/day5-app/app.jar > ~/day5-app/app.log 2>&1 < /dev/null &"
                     '''
                 }
             }
